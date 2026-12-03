@@ -19,7 +19,7 @@ export function Practices() {
     <section className="pb-8 md:pb-12" aria-labelledby="practices-heading">
       <Container>
         <div data-reveal>
-          <SectionLabel index="02">What I do</SectionLabel>
+          <SectionLabel index="03">What I do</SectionLabel>
           <h2 id="practices-heading" className="mt-5 max-w-2xl text-4xl leading-[1.05] tracking-[-0.03em] md:text-5xl">
             Games in the browser. Systems that keep a record.
           </h2>
@@ -46,7 +46,7 @@ export function Expertise() {
       <Container>
         <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <SectionLabel index="03">Expertise</SectionLabel>
+            <SectionLabel index="04">Expertise</SectionLabel>
             <h2 id="expertise-heading" className="mt-5 max-w-xl text-4xl leading-[1.05] tracking-[-0.03em] md:text-5xl">
               The tools, with their marks.
             </h2>
@@ -82,7 +82,7 @@ export function FeaturedWork() {
       <Container>
         <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="text-[0.72rem] font-medium uppercase tracking-[0.22em] text-oxide-soft">04 · Selected projects</p>
+            <p className="text-[0.72rem] font-medium uppercase tracking-[0.22em] text-oxide-soft">05 · Selected projects</p>
             <h2 id="work-heading" className="mt-5 max-w-2xl text-4xl leading-[1.05] tracking-[-0.03em] text-bone md:text-6xl">
               Academic systems, described as they were built.
             </h2>
@@ -135,30 +135,42 @@ export function ExperienceSnapshot() {
       <Container>
         <div data-reveal className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-4">
-            <SectionLabel index="05">Experience</SectionLabel>
+            <SectionLabel index="02">The path so far</SectionLabel>
             <h2 id="experience-heading" className="mt-5 text-4xl leading-[1.05] tracking-[-0.03em] md:text-5xl">
-              Four chapters so far.
+              From first interface to the game screen.
             </h2>
+            <p className="mt-5 max-w-sm text-ink-soft">
+              One early front-end role led to web development, then into games. Each chapter built on the one before it.
+            </p>
             <Link href="/about#career" className="link-underline mt-6 inline-block text-sm">
               Read the career in full
             </Link>
           </div>
-          <ol data-reveal-group className="md:col-span-8">
-            {experience.map((job) => (
-              <li key={job.id} data-reveal-item className="grid gap-2 border-t border-ink/10 py-6 sm:grid-cols-12 sm:gap-6">
-                <p className="text-sm text-muted sm:col-span-4">
-                  {job.start} — {job.end}
-                </p>
-                <div className="sm:col-span-8">
-                  <h3 className="text-2xl tracking-[-0.03em]">{job.role}</h3>
+          <ol data-reveal-group className="relative md:col-span-8">
+            {[...experience].reverse().map((job, index) => (
+              <li key={job.id} data-reveal-item className="relative grid gap-3 border-t border-ink/10 py-7 sm:grid-cols-12 sm:gap-6 sm:py-8">
+                <div className="sm:col-span-3">
+                  <p className="text-sm font-medium text-oxide">
+                    {job.start} — {job.end}
+                  </p>
+                  <p className="mt-2 text-xs uppercase tracking-[0.16em] text-muted">
+                    Chapter {String(index + 1).padStart(2, "0")}
+                  </p>
+                </div>
+                <div className="sm:col-span-9">
+                  <h3 className="text-2xl tracking-[-0.03em] md:text-3xl">{job.role}</h3>
                   <p className="mt-1 text-sm text-ink-soft">
                     {job.company}
                     <span aria-hidden="true"> · </span>
                     {job.location}
                   </p>
+                  <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-soft">{job.summary}</p>
                 </div>
               </li>
             ))}
+            <li aria-hidden="true" className="border-t border-ink/10 py-5 text-xs font-medium uppercase tracking-[0.18em] text-muted">
+              Still writing the next chapter
+            </li>
           </ol>
         </div>
       </Container>

@@ -18,8 +18,8 @@ export function Hero() {
               {site.location}
             </p>
             <h1 className="mt-6 text-[clamp(2.8rem,8vw,7.2rem)] leading-[0.9] tracking-[-0.04em] text-balance">
-              Serious
-              <span className="block italic text-oxide">about play.</span>
+              I started with interfaces.
+              <span className="block italic text-oxide">I stayed for play.</span>
             </h1>
             <p className="hero-in hero-d1 mt-8 max-w-xl text-lg leading-relaxed text-ink-soft">{site.lede}</p>
             <div className="hero-in hero-d2 mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
