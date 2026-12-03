@@ -15,10 +15,10 @@ export default function HomePage() {
   return (
     <PageFrame>
       <Hero />
+      <ExperienceSnapshot />
       <Practices />
       <Expertise />
       <FeaturedWork />
-      <ExperienceSnapshot />
       <Milestones />
       <EventsBand />
       <ContactBand />
