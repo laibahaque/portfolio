@@ -16,7 +16,7 @@ export function MobileMenu({ open, panelId, onClose, onContact }: MobileMenuProp
       id={panelId}
       data-open={open}
       data-lenis-prevent
-      className="menu-panel fixed inset-x-0 bottom-0 top-16 z-40 bg-bone md:hidden"
+      className="menu-panel fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-bone lg:hidden"
       role="dialog"
       aria-modal={open}
       aria-hidden={!open}

@@ -1,8 +1,7 @@
 import type { CoverVariant } from "@/data/projects";
 
 const palette = {
-  light: { bg: "#E6DFD2", ink: "#161411", mark: "#9A3426", line: "rgba(22,20,17,0.16)" },
-  dark: { bg: "#241F1B", ink: "#F3EFE7", mark: "#E7A090", line: "rgba(243,239,231,0.16)" },
+  light: { bg: "var(--cover-bg)", ink: "var(--cover-ink)", mark: "var(--cover-mark)", line: "var(--cover-line)" },
 } as const;
 
 export function ProjectCover({
@@ -10,7 +9,7 @@ export function ProjectCover({
   tone = "light",
 }: {
   variant: CoverVariant;
-  tone?: "light" | "dark";
+  tone?: "light";
 }) {
   const color = palette[tone];
 

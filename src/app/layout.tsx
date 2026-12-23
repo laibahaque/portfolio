@@ -3,7 +3,6 @@ import { Figtree, Fraunces } from "next/font/google";
 import { Suspense } from "react";
 import { ContactModalProvider } from "@/components/contact/ContactModalProvider";
 import { ClickSoundRoot } from "@/components/motion/ClickSoundRoot";
-import { FluidCanvas } from "@/components/motion/FluidCanvas";
 import { PageTransitionController } from "@/components/motion/PageTransitionController";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { Footer } from "@/components/layout/Footer";
@@ -13,6 +12,7 @@ import { Splash } from "@/components/motion/Splash";
 import { site } from "@/data/site";
 import { jsonLdScript, personJsonLd } from "@/lib/jsonld";
 import { ViewTransitionGuard } from "@/lib/viewTransitionGuard";
+import { themeBootstrap } from "@/lib/theme";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -30,8 +30,7 @@ const fraunces = Fraunces({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#F3EFE7",
-  colorScheme: "light",
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
 };
@@ -39,7 +38,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Laiba Haque — Game Developer in Karachi",
+    default: "Laiba Haque — Full Stack Developer",
     template: "%s — Laiba Haque",
   },
   description: site.description,
@@ -57,19 +56,20 @@ export const metadata: Metadata = {
     locale: "en_PK",
     url: "/",
     siteName: site.name,
-    title: "Laiba Haque — Game Developer in Karachi",
+    title: "Laiba Haque — Full Stack Developer",
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Laiba Haque — Game Developer in Karachi",
+    title: "Laiba Haque — Full Stack Developer",
     description: site.description,
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${figtree.variable} ${fraunces.variable} h-full antialiased`}>
+    <html lang="en" data-splash="pending" suppressHydrationWarning className={`${figtree.variable} ${fraunces.variable} h-full antialiased`}>
+      <head><script dangerouslySetInnerHTML={{ __html: themeBootstrap }} /></head>
       <body className="flex min-h-svh flex-col" suppressHydrationWarning>
         <ViewTransitionGuard />
         <ContactModalProvider>
@@ -77,7 +77,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <a className="skip-link" href="#main">
             Skip to content
           </a>
-          <FluidCanvas />
           <PageTransitionController />
           <Suspense fallback={null}>
             <Navbar />

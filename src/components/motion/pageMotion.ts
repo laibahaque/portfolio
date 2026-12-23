@@ -64,11 +64,9 @@ export function applyPageMotion(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic) 
   const main = document.querySelector("main");
   if (!main) return () => {};
 
-  const waiting: Array<{ play: () => void }> = [];
   let scanning = false;
   let frame = 0;
 
-  const curtain = () => document.documentElement.dataset.splash === "done";
 
   const enter = (targets: HTMLElement[], trigger: HTMLElement, stagger = 0, distance = 50) => {
     if (!targets.length) return;
@@ -94,25 +92,16 @@ export function applyPageMotion(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic) 
           ? { scale: 1, autoAlpha: 1 }
           : { y: 0, autoAlpha: 1 };
     const visible = inView(trigger);
-    const hold = !curtain() && visible;
-    const tween = gsap.fromTo(targets, from, {
+    gsap.fromTo(targets, from, {
       ...to,
       duration: mode === "scale" ? 0.9 : 1.05,
       stagger,
       ease: "expo.out",
-      paused: hold,
       scrollTrigger: visible ? undefined : { trigger, start: "top 86%", once: true },
     });
-    if (hold) waiting.push(tween);
-  };
-
-  const release = () => {
-    waiting.splice(0).forEach((tween) => tween.play());
   };
 
   const repair = () => {
-    if (!curtain()) return;
-    release();
     main.querySelectorAll<HTMLElement>("[data-motion='on'], [data-motion='block']").forEach((element) => {
       if (element.dataset.repaired === "yes" || !inView(element)) return;
       const style = getComputedStyle(element);
@@ -134,7 +123,7 @@ export function applyPageMotion(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic) 
   };
 
   const scan = () => {
-    if (scanning) return;
+    if (scanning || document.documentElement.dataset.splash !== "done") return;
     scanning = true;
     repair();
 
@@ -175,37 +164,32 @@ export function applyPageMotion(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic) 
       if (cover.dataset.motion === "cover") return;
       cover.dataset.motion = "cover";
       const visible = inView(cover);
-      const hold = !curtain() && visible;
       const art = cover.querySelector("svg");
-      const clip = gsap.fromTo(
+      gsap.fromTo(
         cover,
         { clipPath: "inset(10% 10% 10% 10%)" },
         {
           clipPath: "inset(0% 0% 0% 0%)",
           duration: 1.2,
           ease: "expo.out",
-          paused: hold,
           scrollTrigger: visible ? undefined : { trigger: cover, start: "top 86%", once: true },
         },
       );
-      if (hold) waiting.push(clip);
       if (art) {
-        const zoom = gsap.fromTo(
+      gsap.fromTo(
           art,
           { scale: 1.08 },
           {
             scale: 1,
             duration: 1.35,
             ease: "expo.out",
-            paused: hold,
             scrollTrigger: visible ? undefined : { trigger: cover, start: "top 86%", once: true },
           },
         );
-        if (hold) waiting.push(zoom);
       }
     });
 
-    main.querySelectorAll<HTMLElement>(".chapter-dark, [data-section-parallax]").forEach((section) => {
+    main.querySelectorAll<HTMLElement>(".chapter-surface, [data-section-parallax]").forEach((section) => {
       if (section.dataset.motion === "section-parallax") return;
       section.dataset.motion = "section-parallax";
       gsap.fromTo(
@@ -275,8 +259,7 @@ export function applyPageMotion(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic) 
       if (rule.dataset.motion === "draw") return;
       rule.dataset.motion = "draw";
       const visible = inView(rule);
-      const hold = !curtain() && visible;
-      const tween = gsap.fromTo(
+      gsap.fromTo(
         rule,
         { scaleX: 0 },
         {
@@ -284,22 +267,19 @@ export function applyPageMotion(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic) 
           transformOrigin: "left center",
           duration: 0.9,
           ease: "expo.out",
-          paused: hold,
           scrollTrigger: visible ? undefined : { trigger: rule, start: "top 90%", once: true },
         },
       );
-      if (hold) waiting.push(tween);
     });
 
     const firstHeading = main.querySelector("h1");
     main.querySelectorAll<HTMLElement>("h1, h2, h3").forEach((heading) => {
-      if (heading.dataset.motion === "words" || heading.closest("a, button")) return;
+      if (heading.dataset.motion === "words" || heading.closest("a, button, .hero-in")) return;
       const words = splitWords(heading);
       if (!words.length) return;
       heading.dataset.motion = "words";
       const playNow = heading === firstHeading || inView(heading);
-      const hold = !curtain() && playNow;
-      const tween = gsap.fromTo(
+      gsap.fromTo(
         words,
         { yPercent: 120 },
         {
@@ -308,11 +288,9 @@ export function applyPageMotion(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic) 
           stagger: heading.tagName === "H1" ? 0.055 : heading.tagName === "H2" ? 0.04 : 0.03,
           ease: "expo.out",
           delay: heading === firstHeading ? 0.06 : 0,
-          paused: hold,
           scrollTrigger: playNow ? undefined : { trigger: heading, start: "top 88%", once: true },
         },
       );
-      if (hold) waiting.push(tween);
     });
 
     const filters = main.querySelector<HTMLElement>("[aria-label='Filter projects']");
@@ -347,8 +325,7 @@ export function applyPageMotion(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic) 
       if (!rows.length) return;
       form.dataset.motion = "on";
       const visible = inView(form);
-      const hold = !curtain() && visible;
-      const tween = gsap.fromTo(
+      gsap.fromTo(
         rows,
         { y: 50, autoAlpha: 0 },
         {
@@ -357,11 +334,9 @@ export function applyPageMotion(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic) 
           duration: 0.95,
           stagger: 0.05,
           ease: "expo.out",
-          paused: hold,
           scrollTrigger: visible ? undefined : { trigger: form, start: "top 88%", once: true },
         },
       );
-      if (hold) waiting.push(tween);
     });
 
     const footer = document.querySelector<HTMLElement>("footer");
@@ -382,26 +357,15 @@ export function applyPageMotion(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic) 
   };
 
   scan();
+  const onSplashDone = () => scan();
+  window.addEventListener("splash:done", onSplashDone);
   const observer = new MutationObserver(schedule);
   observer.observe(main, { childList: true, subtree: true });
 
-  let watch = 0;
-  const onSplash = () => repair();
-  if (curtain()) onSplash();
-  else {
-    window.addEventListener("splash:done", onSplash, { once: true });
-    watch = window.setInterval(() => {
-      if (!curtain()) return;
-      window.clearInterval(watch);
-      repair();
-    }, 100);
-  }
-
   return () => {
     window.cancelAnimationFrame(frame);
-    window.clearInterval(watch);
+    window.removeEventListener("splash:done", onSplashDone);
     observer.disconnect();
-    window.removeEventListener("splash:done", onSplash);
     main.querySelectorAll<HTMLElement>("[data-motion], [data-repaired]").forEach((element) => {
       delete element.dataset.motion;
       delete element.dataset.repaired;

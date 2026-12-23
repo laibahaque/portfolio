@@ -1,0 +1,70 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: stretch;
+  height: 44px;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-line);
+  color: var(--nav-text);
+}
+
+.logo {
+  display: flex;
+  flex: 0 0 72px;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--nav-line);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.logo span { color: var(--oxide); }
+.explorerTitle {
+  display: flex;
+  flex: 0 0 clamp(140px, 13vw, 220px);
+  align-items: center;
+  padding-left: 16px;
+  border-right: 1px solid var(--nav-line);
+  color: var(--editor-text);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.tabs { display: flex; align-items: stretch; min-width: 0; }
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 clamp(16px, 1.6vw, 26px);
+  border-right: 1px solid var(--nav-line);
+  border-bottom: 2px solid transparent;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.tab svg { color: var(--nav-icon); }
+.tab[aria-current="page"] { border-bottom-color: var(--nav-icon); background: var(--nav-active); }
+.tab:hover, .more summary:hover { background: var(--nav-hover); }
+.more { position: relative; }
+.more summary { display: flex; height: 100%; align-items: center; gap: 6px; padding: 0 20px; cursor: pointer; list-style: none; font-size: 0.85rem; }
+.dropdown { position: absolute; top: 100%; left: 0; min-width: 150px; background: var(--nav-active); border: 1px solid var(--nav-line); box-shadow: 0 8px 20px #29231b24; }
+.dropdown a { display: block; padding: 9px 14px; font-size: 0.85rem; }
+.dropdown a:hover, .dropdown a[aria-current="page"] { background: var(--nav-hover); }
+.controls { display: flex; align-items: center; gap: 14px; margin-left: auto; padding: 0 20px; }
+.resume { font-size: 0.85rem; }
+.menuButton { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; }
+.controls > :global(button) { max-width: 34px; max-height: 34px; }
+
+@media (max-width: 1023px) {
+  .header { height: 64px; align-items: center; }
+  .logo { height: 100%; }
+  .tabs, .explorerTitle { display: none; }
+  .menuButton { display: inline-flex; }
+}
+@media (max-width: 639px) {
+  .resume { display: none; }
+}

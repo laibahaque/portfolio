@@ -78,16 +78,16 @@ export function FeaturedWork() {
   const featured = getFeaturedProjects();
 
   return (
-    <section className="chapter-dark py-20 md:py-28" aria-labelledby="work-heading">
+    <section className="chapter-surface py-20 md:py-28" aria-labelledby="work-heading">
       <Container>
         <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="text-[0.72rem] font-medium uppercase tracking-[0.22em] text-oxide-soft">04 · Selected projects</p>
-            <h2 id="work-heading" className="mt-5 max-w-2xl text-4xl leading-[1.05] tracking-[-0.03em] text-bone md:text-6xl">
+            <p className="text-[0.72rem] font-medium uppercase tracking-[0.22em] text-oxide">04 · Selected projects</p>
+            <h2 id="work-heading" className="mt-5 max-w-2xl text-4xl leading-[1.05] tracking-[-0.03em] text-ink md:text-6xl">
               Academic systems, described as they were built.
             </h2>
           </div>
-          <Link href="/work" className="btn btn-on-dark shrink-0">
+          <Link href="/work" className="btn btn-secondary shrink-0">
             All projects
             <ArrowUpRight aria-hidden="true" size={15} />
           </Link>
@@ -100,21 +100,21 @@ export function FeaturedWork() {
                 <Link href={`/work/${project.slug}`} className="group grid items-center gap-8 md:grid-cols-12 md:gap-12">
                   <div className="md:col-span-5" data-parallax>
                     <ViewTransition name={`cover-${project.slug}`}>
-                      <ProjectCover variant={project.cover} tone="dark" />
+                      <ProjectCover variant={project.cover} tone="light" />
                     </ViewTransition>
                   </div>
                   <div className="md:col-span-7">
-                    <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-mist">
-                      <span className="text-oxide-soft">{String(index + 1).padStart(2, "0")}</span>
+                    <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-ink-soft">
+                      <span className="text-oxide">{String(index + 1).padStart(2, "0")}</span>
                       <span aria-hidden="true"> · </span>
                       {project.category}
                     </p>
-                    <h3 className="mt-4 text-4xl leading-[0.95] tracking-[-0.03em] text-bone transition-colors duration-300 group-hover:text-oxide-soft md:text-5xl">
+                    <h3 className="mt-4 text-4xl leading-[0.95] tracking-[-0.03em] text-ink transition-colors duration-300 group-hover:text-oxide md:text-5xl">
                       {project.title}
                     </h3>
-                    <p className="mt-5 max-w-xl text-mist">{project.summary}</p>
-                    <p className="mt-6 text-sm text-bone/85">{project.stack.join(" · ")}</p>
-                    <p className="link-underline mt-6 inline-flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-bone">
+                    <p className="mt-5 max-w-xl text-ink-soft">{project.summary}</p>
+                    <p className="mt-6 text-sm text-ink-soft">{project.stack.join(" · ")}</p>
+                    <p className="link-underline mt-6 inline-flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-ink">
                       Read the project
                       <ArrowUpRight aria-hidden="true" size={15} />
                     </p>

@@ -72,9 +72,9 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
     <PageContainer>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(structured) }} />
       <article>
-        <div className="chapter-dark">
+        <div className="chapter-surface">
           <Container className="pb-4 pt-28 md:pt-36">
-            <Link href="/projects" className="inline-flex items-center gap-2 text-sm text-mist hover:text-bone">
+            <Link href="/projects" className="inline-flex items-center gap-2 text-sm text-ink-soft hover:text-ink">
               <ArrowLeft aria-hidden="true" size={16} />
               All projects
             </Link>

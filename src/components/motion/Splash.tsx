@@ -1,18 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { site } from "@/data/site";
+import { SplashSequence } from "@/components/motion/SplashSequence";
 
-type Phase = "in" | "leave" | "done";
+const INTRO_DURATION = 6200;
+const EXIT_DURATION = 950;
 
 export function Splash() {
-  const [phase, setPhase] = useState<Phase>("in");
+  const [phase, setPhase] = useState<"in" | "leave" | "done">("in");
   const timers = useRef<number[]>([]);
-  const closed = useRef(false);
-  const enterRef = useRef<HTMLButtonElement>(null);
+  const closing = useRef(false);
+  const closeRef = useRef<() => void>(() => {});
 
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
     function clearTimers() {
       timers.current.forEach((id) => window.clearTimeout(id));
       timers.current = [];
@@ -25,26 +26,23 @@ export function Splash() {
       setPhase("done");
     }
 
-    function close(animated: boolean) {
-      if (closed.current) return;
-      closed.current = true;
+    function close() {
+      if (closing.current) return;
+      closing.current = true;
       clearTimers();
-      if (!animated) {
-        finish();
-        return;
-      }
+      document.documentElement.dataset.splash = "leaving";
       setPhase("leave");
-      timers.current.push(window.setTimeout(finish, 760));
+      window.dispatchEvent(new Event("splash:handoff"));
+      timers.current.push(window.setTimeout(finish, EXIT_DURATION));
     }
 
-    if (reduce) {
-      timers.current.push(window.setTimeout(() => close(false), 0));
-      return () => clearTimers();
+    closeRef.current = close;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      timers.current.push(window.setTimeout(finish, 0));
+    } else {
+      document.body.style.overflow = "hidden";
+      timers.current.push(window.setTimeout(close, INTRO_DURATION));
     }
-
-    document.body.style.overflow = "hidden";
-    enterRef.current?.focus();
-    timers.current.push(window.setTimeout(() => close(true), 1800));
 
     return () => {
       clearTimers();
@@ -55,38 +53,10 @@ export function Splash() {
   if (phase === "done") return null;
 
   return (
-    <div className={phase === "leave" ? "splash splash-leave" : "splash"} role="dialog" aria-modal="true" aria-labelledby="splash-title">
-      <div className="text-center">
-        <p className="splash-mark">
-          Lh<span className="text-oxide">.</span>
-        </p>
-        <span className="splash-rule" aria-hidden="true" />
-        <p id="splash-title" className="splash-line">
-          Serious about play.
-        </p>
-      </div>
-      <button
-        ref={enterRef}
-        type="button"
-        className="splash-skip"
-        onClick={() => {
-          if (closed.current) return;
-          closed.current = true;
-          timers.current.forEach((id) => window.clearTimeout(id));
-          timers.current = [];
-          setPhase("leave");
-          timers.current.push(
-            window.setTimeout(() => {
-              document.body.style.overflow = "";
-              document.documentElement.dataset.splash = "done";
-              window.dispatchEvent(new Event("splash:done"));
-              setPhase("done");
-            }, 760),
-          );
-        }}
-      >
-        Enter
-      </button>
+    <div className={phase === "leave" ? "splash splash-leave" : "splash"} style={phase === "leave" ? { animationDuration: `${EXIT_DURATION}ms` } : undefined} role="dialog" aria-modal="true" aria-label={`Portfolio introduction for ${site.fullName}`}>
+      <div className="splash-rise" aria-hidden="true" />
+      <SplashSequence />
+      <button type="button" className="splash-skip" onClick={() => closeRef.current()}>Skip</button>
     </div>
   );
 }

@@ -9,7 +9,7 @@
 
 export const site = {
   name: "Laiba Haque",
-  fullName: "Laiba Sualeha Haque",
+  fullName: "Laiba Sulaeha Haque",
   role: "Junior Game Developer",
   company: "Techversol",
   location: "Karachi, Pakistan",
@@ -25,7 +25,7 @@ export const site = {
   headline: "Serious about play.",
   lede: "I am a junior game developer at Techversol in Karachi. I build web games, and I make full-stack systems that still have to work after the first impression. I have also built AI agents in public hackathons.",
   description:
-    "Laiba Haque is a junior game developer at Techversol in Karachi. She builds web games and full-stack systems, studies computer science at the University of Karachi, and has built AI agents in public hackathons.",
+    "Laiba Haque is a Full Stack Developer based in Karachi. Explore her projects, experience, and portfolio.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://laibahaque.vercel.app").replace(/\/$/, ""),
 };
 

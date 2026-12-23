@@ -1,8 +1,7 @@
 "use client";
 
 import { site, nav } from "@/data/site";
-import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, FileCode2, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
@@ -10,9 +9,10 @@ import { useContactModal } from "@/components/contact/ContactModalProvider";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { SoundMuteToggle } from "@/components/layout/SoundMuteToggle";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import styles from "./Navbar.module.css";
 
-function isCurrent(pathname: string, href: string): boolean {
-  return pathname === href || pathname.startsWith(`${href}/`);
+function isCurrent(pathname: string, href: string) {
+  return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 }
 
 export function Navbar() {
@@ -37,60 +37,39 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className="site-header fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-bone">
-      <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-4 px-5 sm:px-8 md:h-[4.5rem]">
-        <Link href="/" className="font-display text-[1.7rem] italic leading-none tracking-tight text-ink">
-          Lh<span className="text-oxide">.</span>
-          <span className="sr-only">{site.name}, home</span>
-        </Link>
-
-        <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
-              className={cn(
-                "text-[0.78rem] font-medium uppercase tracking-[0.18em]",
-                isCurrent(pathname, item.href) ? "text-oxide" : "text-ink hover:text-oxide",
-              )}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2 sm:gap-3">
-          <SoundMuteToggle className="hidden sm:inline-flex" />
-          <ThemeToggle className="hidden sm:inline-flex" />
-          <a href={site.resumePath} className="btn btn-secondary hidden sm:inline-flex" target="_blank" rel="noopener">
-            Resume
-          </a>
-          <button type="button" className="btn btn-primary hidden md:inline-flex" onClick={openContact}>
-            Contact
-          </button>
-          <button
-            type="button"
-            className="inline-flex size-11 items-center justify-center border border-ink/15 md:hidden"
-            aria-expanded={open}
-            aria-controls={panelId}
-            onClick={() => setOpenPath(open ? null : pathname)}
-          >
-            {open ? <X aria-hidden="true" size={18} /> : <Menu aria-hidden="true" size={18} />}
-            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-          </button>
-        </div>
+    <header className={`site-header ${styles.header}`}>
+      <Link href="/" aria-label={`${site.name}, home`} className={styles.logo}>
+        Lh<span>.</span>
+      </Link>
+      <div className={styles.explorerTitle}>Explorer</div>
+      <nav aria-label="Primary" className={styles.tabs}>
+        {[["/", "Home"], ["/about", "About"], ["/projects", "Projects"]].map(([href, label]) => (
+          <Link key={href} href={href} aria-current={isCurrent(pathname, href) ? "page" : undefined} className={styles.tab}>
+            <FileCode2 size={16} aria-hidden="true" /> {label}
+          </Link>
+        ))}
+        <button type="button" className={styles.tab} onClick={openContact}>
+          <FileCode2 size={16} aria-hidden="true" /> Contact
+        </button>
+        <details className={styles.more}>
+          <summary>More <ChevronDown size={14} aria-hidden="true" /></summary>
+          <div className={styles.dropdown}>
+            {nav.filter((item) => !["/about", "/projects"].includes(item.href)).map((item) => (
+              <Link key={item.href} href={item.href} aria-current={isCurrent(pathname, item.href) ? "page" : undefined}>{item.label}</Link>
+            ))}
+          </div>
+        </details>
+      </nav>
+      <div className={styles.controls}>
+        <SoundMuteToggle />
+        <ThemeToggle />
+        <a href={site.resumePath} className={styles.resume} target="_blank" rel="noopener">Resume</a>
+        <button type="button" className={styles.menuButton} aria-expanded={open} aria-controls={panelId} onClick={() => setOpenPath(open ? null : pathname)}>
+          {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
+          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+        </button>
       </div>
-
-      <MobileMenu
-        open={open}
-        panelId={panelId}
-        onClose={() => setOpenPath(null)}
-        onContact={() => {
-          setOpenPath(null);
-          openContact();
-        }}
-      />
+      <MobileMenu open={open} panelId={panelId} onClose={() => setOpenPath(null)} onContact={() => { setOpenPath(null); openContact(); }} />
     </header>
   );
 }
