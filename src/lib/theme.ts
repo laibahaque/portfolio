@@ -4,7 +4,7 @@ const storageKey = "portfolio-theme";
 const themeEvent = "portfolio:theme";
 
 // Apply the saved theme before the first paint.
-export const themeBootstrap = `try{var t=localStorage.getItem("${storageKey}");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;else document.documentElement.dataset.theme="light"}catch(e){document.documentElement.dataset.theme="light"}`;
+export const themeBootstrap = `try{var t=localStorage.getItem("${storageKey}");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`;
 
 export function getTheme(): Theme {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";

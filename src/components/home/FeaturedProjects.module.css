@@ -1,0 +1,70 @@
+.section {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  background: transparent;
+  color: var(--ink);
+}
+
+.canvas { position: relative; width: min(100%, 1480px); min-height: 100svh; margin-inline: auto; overflow: hidden; }
+.canvasMeta { position: absolute; z-index: 5; inset: 4rem clamp(1.5rem, 4.5vw, 4rem) auto; display: flex; justify-content: space-between; color: var(--ink-soft); font: 500 0.75rem/1 ui-sans-serif, system-ui, sans-serif; }
+.canvasMeta span { padding: 0.28rem 0.58rem; border: 1px solid color-mix(in srgb, var(--ink) 27%, transparent); border-radius: 100px; background: color-mix(in srgb, var(--bone) 52%, transparent); }
+
+.folderTrail { position: absolute; right: -4%; bottom: -7%; z-index: 1; width: clamp(280px, 37vw, 520px); height: 62%; overflow: visible; filter: drop-shadow(0 15px 22px rgb(38 35 30 / 10%)); pointer-events: none; }
+.fan { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+
+.folderBack, .folderFlap { position: absolute; left: 39%; top: 48%; width: clamp(210px, 25vw, 330px); height: clamp(150px, 19vw, 225px); border-radius: 16px; transform: translate(-50%, -50%); }
+.folderBack { z-index: 1; background: linear-gradient(155deg, var(--folder-tab), var(--folder-bg) 25%); box-shadow: 0 20px 32px rgb(44 39 32 / 14%); }
+.folderBack::before { position: absolute; top: -1.4rem; left: 0; width: 42%; height: 1.8rem; border-radius: 12px 12px 0 0; background: var(--folder-tab); content: ""; }
+.folderFlap { z-index: 40; display: flex; align-items: flex-end; justify-content: flex-start; padding: 1rem; border: 0; background: linear-gradient(145deg, #d1cfcc, var(--folder-bg) 70%); box-shadow: 0 14px 23px rgb(38 35 30 / 12%), inset 0 1px rgb(255 255 255 / 25%); color: #514f4c; cursor: pointer; text-align: left; pointer-events: auto; transition: filter 220ms ease, box-shadow 220ms ease; }
+.folderFlap:hover { filter: brightness(1.035); box-shadow: 0 18px 30px rgb(38 35 30 / 17%), inset 0 1px rgb(255 255 255 / 25%); }
+.folderTab { position: absolute; top: -1.4rem; left: 0; width: 42%; height: 1.8rem; border-radius: 12px 12px 0 0; background: var(--folder-tab); }
+.folderLabel { display: flex; align-items: center; gap: 0.5rem; font: 500 0.73rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: 0.03em; }
+.folderLabel b { display: inline-grid; min-width: 1.35rem; height: 1.35rem; place-items: center; margin-left: 0.25rem; border: 1px solid rgb(40 38 34 / 18%); border-radius: 50%; font-size: 0.61rem; font-weight: 500; }
+.folderCaption { position: absolute; z-index: 42; top: calc(48% + clamp(75px, 9.5vw, 112px)); left: calc(39% - clamp(105px, 12.5vw, 165px)); color: var(--ink-soft); font: 500 0.67rem/1 ui-sans-serif, system-ui, sans-serif; }
+
+.deckCard, .shadowCard { position: absolute; left: 39%; top: 48%; width: clamp(132px, 17vw, 190px); aspect-ratio: 3 / 4; border-radius: 16px; transform-origin: 50% 86%; }
+.deckCard { overflow: visible; background: var(--paper); box-shadow: 0 12px 22px rgb(30 28 24 / 19%), 0 3px 7px rgb(30 28 24 / 9%); pointer-events: auto; }
+.cardLift { width: 100%; height: 100%; overflow: hidden; border: 1px solid rgb(42 39 34 / 12%); border-radius: inherit; background: var(--paper); }
+.cardLink { display: flex; width: 100%; height: 100%; flex-direction: column; color: var(--ink); }
+.cardLink:focus-visible { outline: 3px solid var(--oxide); outline-offset: 3px; }
+.cardArt { height: 74%; flex: 0 0 74%; overflow: hidden; background: var(--paper); }
+.cardArt :global([data-cover]) { width: 100%; height: 100%; aspect-ratio: auto; }
+.visualArt { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cardInfo { position: relative; min-height: 0; flex: 1; padding: 0.58rem 0.63rem; }
+.cardInfo > span:first-child { display: block; overflow: hidden; color: var(--muted); font: 500 clamp(0.43rem, 0.72vw, 0.56rem)/1.2 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: 0.06em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.cardInfo h3 { display: -webkit-box; overflow: hidden; max-width: calc(100% - 0.7rem); margin: 0.42rem 0 0; font: 550 clamp(0.67rem, 1vw, 0.87rem)/1.05 var(--font-display), Georgia, serif; letter-spacing: -0.025em; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.cardArrow { position: absolute; right: 0.48rem; bottom: 0.48rem; color: var(--oxide); }
+.shadowCard { border: 1px solid rgb(65 62 58 / 8%); border-radius: 16px; background: linear-gradient(160deg, #d8d7d5, #aaa9a7); box-shadow: 0 12px 20px rgb(38 35 30 / 11%); pointer-events: none; }
+
+.headline { position: absolute; z-index: 50; bottom: clamp(2rem, 6vh, 4rem); left: clamp(1.5rem, 4.3vw, 4rem); pointer-events: none; }
+.headline h2 { margin: 0; color: var(--oxide); font: 700 clamp(3.4rem, 9.4vw, 8.25rem)/0.82 var(--font-sans), Arial, sans-serif; letter-spacing: -0.085em; }
+.canvasHint { position: absolute; right: clamp(1.5rem, 4.5vw, 4rem); bottom: clamp(2rem, 6vh, 4rem); z-index: 50; display: inline-flex; align-items: center; gap: 0.35rem; color: var(--ink-soft); font-size: 0.75rem; transition: color 180ms ease, gap 180ms ease; }
+.canvasHint:hover { gap: 0.65rem; color: var(--oxide); }
+
+@media (max-width: 760px) {
+  .canvas { min-height: max(690px, 100svh); }
+  .canvasMeta { inset: 3.7rem 1.2rem auto; }
+  .folderBack, .folderFlap { left: 34%; top: 48%; width: min(62vw, 285px); height: 170px; border-radius: 12px; }
+  .folderTab, .folderBack::before { top: -1.2rem; height: 1.5rem; }
+  .folderCaption { top: calc(48% + 90px); left: 1.2rem; }
+  .deckCard, .shadowCard { left: 34%; top: 48%; width: clamp(125px, 24vw, 175px); border-radius: 13px; }
+  .headline { bottom: 4.1rem; left: 1.2rem; }
+  .headline h2 { font-size: clamp(3.2rem, 10.5vw, 5.8rem); }
+  .canvasHint { right: 1.2rem; bottom: 1.45rem; }
+}
+
+@media (max-width: 520px) {
+  .section, .canvas { min-height: 690px; }
+  .deckCard, .shadowCard { width: clamp(115px, 30vw, 145px); }
+  .folderBack, .folderFlap { width: min(68vw, 260px); height: 155px; }
+  .cardInfo { padding: 0.45rem; }
+  .cardInfo h3 { font-size: 0.68rem; }
+  .headline { bottom: 4.1rem; }
+  .headline h2 { font-size: clamp(3.2rem, 13vw, 4.5rem); }
+  .canvasHint { font-size: 0.68rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folderFlap, .canvasHint { transition-duration: 0.01ms; }
+}

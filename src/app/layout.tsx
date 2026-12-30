@@ -30,7 +30,7 @@ const fraunces = Fraunces({
 });
 
 export const viewport: Viewport = {
-  colorScheme: "light dark",
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
 };
@@ -72,21 +72,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head><script dangerouslySetInnerHTML={{ __html: themeBootstrap }} /></head>
       <body className="flex min-h-svh flex-col" suppressHydrationWarning>
         <ViewTransitionGuard />
-        <ContactModalProvider>
-          <Splash />
-          <a className="skip-link" href="#main">
-            Skip to content
-          </a>
-          <PageTransitionController />
-          <Suspense fallback={null}>
-            <Navbar />
-            <MotionRoot />
-          </Suspense>
-          {children}
-          <Footer />
-          <BackToTop />
-          <ClickSoundRoot />
-        </ContactModalProvider>
+        <div className="site-content">
+          <ContactModalProvider>
+            <Splash />
+            <a className="skip-link" href="#main">
+              Skip to content
+            </a>
+            <PageTransitionController />
+            <Suspense fallback={null}>
+              <Navbar />
+              <MotionRoot />
+            </Suspense>
+            {children}
+            <Footer />
+            <BackToTop />
+            <ClickSoundRoot />
+          </ContactModalProvider>
+        </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(personJsonLd()) }} />
       </body>
     </html>

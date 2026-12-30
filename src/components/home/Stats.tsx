@@ -4,10 +4,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Stats() {
   return (
-    <section id="stats" className="scroll-target border-y border-ink/10 bg-paper py-16 md:py-20" aria-labelledby="stats-heading">
+    <section id="stats" className="scroll-target border-y border-ink/10 py-16 md:py-20" aria-labelledby="stats-heading">
       <Container>
         <div data-reveal>
-          <SectionHeading index="03" eyebrow="Quick stats" title="Counts that are already true." titleClassName="" />
+          <SectionHeading index="04" eyebrow="Quick stats" title="Counts that are already true." titleClassName="" />
           <h2 id="stats-heading" className="sr-only">
             Quick stats
           </h2>

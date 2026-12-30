@@ -113,6 +113,7 @@ function Window({ color }: { color: Tone }) {
 }
 
 function Dial({ color }: { color: Tone }) {
+  const point = (value: number) => Number(value.toFixed(4));
   return (
     <>
       <circle cx="320" cy="200" r="120" fill="none" stroke={color.ink} strokeWidth="2" />
@@ -122,10 +123,10 @@ function Dial({ color }: { color: Tone }) {
         const angle = (index / 12) * Math.PI * 2;
         const inner = 132;
         const outer = index % 3 === 0 ? 150 : 142;
-        const x1 = 320 + Math.cos(angle) * inner;
-        const y1 = 200 + Math.sin(angle) * inner;
-        const x2 = 320 + Math.cos(angle) * outer;
-        const y2 = 200 + Math.sin(angle) * outer;
+        const x1 = point(320 + Math.cos(angle) * inner);
+        const y1 = point(200 + Math.sin(angle) * inner);
+        const x2 = point(320 + Math.cos(angle) * outer);
+        const y2 = point(200 + Math.sin(angle) * outer);
         return <line key={index} x1={x1} y1={y1} x2={x2} y2={y2} stroke={color.ink} strokeWidth="2" />;
       })}
     </>

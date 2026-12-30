@@ -46,6 +46,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
+    turbopackPluginRuntimeStrategy: "workerThreads",
   },
   cacheComponents: true,
   partialPrefetching: true,

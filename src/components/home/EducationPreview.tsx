@@ -8,7 +8,7 @@ export function EducationPreview() {
   const degree = education.find((item) => item.id === "bscs");
 
   return (
-    <section id="education" className="scroll-target border-t border-ink/10 bg-paper py-20 md:py-28" aria-labelledby="education-heading">
+    <section id="education" className="scroll-target border-t border-ink/10 py-20 md:py-28" aria-labelledby="education-heading">
       <Container>
         <div data-reveal className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">

@@ -13,13 +13,15 @@ export const site = {
   role: "Junior Game Developer",
   company: "Techversol",
   location: "Karachi, Pakistan",
+  timezone: "PKT · UTC+5",
   email: "laibahaque14@gmail.com",
   linkedin: "https://www.linkedin.com/in/laiba-haque-779201284/",
   /**
    * PLACEHOLDER: paste your GitHub profile URL, or leave null.
    * Null hides the link. The site will not render a dead button.
    */
-  github: null as string | null,
+  github: "https://github.com/laibahaque" as string | null,
+  x: null as string | null,
   resumePath: "/Laiba-Haque-CV.pdf",
   availability: "Open to roles, collaborations, and new work.",
   headline: "Serious about play.",
