@@ -2,109 +2,53 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--hero-surface);
+  background: transparent;
 }
 
-.surface > :not(.editorBackdrop) {
+.surface > * {
   position: relative;
   z-index: 1;
-}
-
-.editorBackdrop {
-  position: absolute;
-  inset: 44px 0 0;
-  display: flex;
-  overflow: hidden;
-  color: var(--editor-text);
-  opacity: 0.52;
-  font-family: ui-monospace, Consolas, monospace;
-  font-size: 12px;
-  pointer-events: none;
-  user-select: none;
-}
-
-.activityRail {
-  display: flex;
-  flex: 0 0 72px;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
-  padding-top: 22px;
-  border-right: 1px solid var(--editor-line);
-}
-
-.editorSidebar {
-  display: flex;
-  flex: 0 0 clamp(140px, 13vw, 220px);
-  flex-direction: column;
-  gap: 7px;
-  padding: 16px 10px;
-  border-right: 1px solid var(--editor-line);
-  white-space: nowrap;
-}
-
-.editorSidebar span, .editorTabs span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.editorSidebar svg, .editorTabs svg { width: 15px; height: 15px; stroke-width: 1.5; }
-.editorSidebar .indented { padding-left: 14px; }
-.explorerLabel { font-size: 10px; margin-bottom: 4px; }
-
-.editorArea { min-width: 0; flex: 1; }
-.editorTabs {
-  display: flex;
-  border-bottom: 1px solid var(--editor-line);
-  white-space: nowrap;
-}
-
-.editorTabs span { padding: 10px 14px; border-right: 1px solid var(--editor-line); }
-.editorTabs span:first-child { border-bottom: 2px solid #9baeb5; }
-.editorCode {
-  margin: 20px 24px;
-  color: var(--editor-code);
-  line-height: 1.8;
-  filter: blur(1.2px);
-  opacity: 0.62;
-}
-
-@media (max-width: 760px) {
-  .activityRail, .editorSidebar { display: none; }
-  .editorBackdrop { inset-block-start: 4rem; opacity: 0.28; }
-  .editorTabs span { padding: 8px; }
 }
 
 .stage {
   position: relative;
   flex: 1 0 auto;
   width: 100%;
-  min-height: clamp(360px, 56svh, 760px);
+  min-height: calc(100svh - 112px);
   overflow: hidden;
   color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   user-select: none;
 }
 
 .identity {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  display: grid;
+  width: min(100% - 9rem, 1320px);
+  min-height: inherit;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
   align-items: center;
-  justify-content: center;
+  gap: clamp(2rem, 5vw, 5.5rem);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vh, 5rem) 0;
 }
 
+.copy { min-width: 0; padding-left: clamp(1rem, 2vw, 2rem); }
+.eyebrow { display: flex; align-items: center; gap: 0.55rem; margin-bottom: clamp(1.6rem, 3vw, 2.5rem); color: var(--muted); font: 500 0.65rem/1.3 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: 0.035em; }
+.eyebrow > span { width: 7px; height: 7px; border-radius: 50%; background: #81b593; box-shadow: 0 0 0 4px rgb(129 181 147 / 10%); }
+.eyebrow i { margin-left: auto; color: #606a6f; font-style: normal; }
+.intro { margin-top: 1.3rem; }
+.intro > p { max-width: 40rem; }
+
 .heading {
-  --softness: clamp(1.1px, 0.24vw, 4px);
+  --softness: clamp(0.65px, 0.12vw, 1.8px);
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.24em;
+  justify-content: flex-start;
+  gap: 0.2em;
   margin: 0;
   font-family: inherit;
-  font-size: clamp(38px, 12.8vw, 210px);
+  font-size: clamp(42px, 7.2vw, 104px);
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
@@ -153,13 +97,15 @@
 .word > span + span { margin-left: -0.06em; }
 
 .role {
-  margin-top: clamp(0.75rem, 2vw, 2rem);
+  margin-top: clamp(0.8rem, 1.8vw, 1.4rem);
   color: var(--ink-soft);
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: clamp(1rem, 2.2vw, 2rem);
+  font-size: clamp(0.95rem, 1.55vw, 1.4rem);
   font-weight: 500;
   letter-spacing: -0.025em;
 }
+
+.role span { color: var(--oxide); }
 
 .role::after {
   content: "";
@@ -212,4 +158,20 @@
   .bodies { display: none; }
   .stage[data-phase="done"] .word > span,
   .stage[data-phase="done"] .word > span::after { animation: none; }
+}
+
+@media (max-width: 900px) {
+  .stage { min-height: 0; }
+  .identity { width: min(100% - 3rem, 680px); min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; padding: clamp(3.2rem, 8vh, 5.5rem) 0 1.25rem; }
+  .copy { padding-left: 0; }
+  .heading { font-size: clamp(44px, 11vw, 76px); }
+  .eyebrow { margin-bottom: 1.5rem; }
+  .intro { margin-top: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .identity { width: calc(100% - 2rem); padding-top: 2rem; }
+  .heading { gap: 0.15em; font-size: clamp(35px, 10.5vw, 50px); }
+  .role { font-size: 0.9rem; }
+  .eyebrow { font-size: 0.57rem; }
 }

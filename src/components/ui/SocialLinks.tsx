@@ -41,6 +41,12 @@ export function SocialLinks({ className, showEmail = false, onDark }: SocialLink
           <ArrowUpRight aria-hidden="true" size={15} />
         </a>
       ) : null}
+      {site.x ? (
+        <a href={site.x} className={buttonClass} target="_blank" rel="me noreferrer noopener" aria-label="X profile">
+          X
+          <ArrowUpRight aria-hidden="true" size={15} />
+        </a>
+      ) : null}
     </div>
   );
 }

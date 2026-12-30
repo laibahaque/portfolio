@@ -9,6 +9,7 @@ import { Hero } from "@/components/home/Hero";
 import { SkillsPreview } from "@/components/home/SkillsPreview";
 import { Stats } from "@/components/home/Stats";
 import { TechStrip } from "@/components/home/TechStrip";
+import { FeaturedEditorBackdrop } from "@/components/home/FeaturedEditorBackdrop";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { site } from "@/data/site";
 
@@ -20,17 +21,20 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <PageContainer>
-      <Hero />
-      <TechStrip />
-      <AboutPreview />
-      <Stats />
-      <FeaturedProjects />
-      <SkillsPreview />
-      <ExperiencePreview />
-      <EducationPreview />
-      <AchievementsPreview />
-      <ContactBand />
-    </PageContainer>
+    <>
+      <FeaturedEditorBackdrop />
+      <PageContainer>
+        <Hero />
+        <FeaturedProjects />
+        <TechStrip />
+        <AboutPreview />
+        <Stats />
+        <SkillsPreview />
+        <ExperiencePreview />
+        <EducationPreview />
+        <AchievementsPreview />
+        <ContactBand />
+      </PageContainer>
+    </>
   );
 }

@@ -82,7 +82,7 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
           <ProjectHero project={project} />
         </div>
 
-        <div className="bg-bone py-14 md:py-20">
+        <div className="py-14 md:py-20">
           <Container>
             <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="space-y-12 lg:col-span-7">

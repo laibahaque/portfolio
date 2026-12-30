@@ -1,18 +1,61 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: dark;
+  --bone: #101214;
+  --bone-deep: #171a1d;
+  --ink: #e8e9e8;
+  --ink-soft: #b7bdc0;
+  --muted: #879197;
+  --mist: #a0a9ad;
+  --oxide: #87b7c4;
+  --oxide-soft: #c29e78;
+  --paper: #1a1e21;
+  --portfolio-surface: radial-gradient(ellipse at 78% 6%, rgb(37 54 61 / 32%) 0%, transparent 43%), linear-gradient(180deg, #111416 0%, #141719 53%, #101214 100%);
+  --ambient-surface: var(--portfolio-surface);
+  --hero-surface: var(--portfolio-surface);
+  --folder-bg: #373d40;
+  --folder-tab: #4b555a;
+  --folder-trail-one: #23292d;
+  --folder-trail-two: #2a3034;
+  --folder-trail-three: #343a3e;
+  --editor-text: #c1c8cb;
+  --editor-line: #333a3e;
+  --editor-code: #b0b9bc;
+  --nav-bg: #171a1d;
+  --nav-text: #d5dadd;
+  --nav-line: #2b3135;
+  --nav-active: #202529;
+  --nav-hover: #252b2f;
+  --nav-icon: #77b7c7;
+  --splash-bg: #f4f3f0;
+  --splash-rise: linear-gradient(155deg, #e9deca, #d9cbb3);
+  --splash-ink: #242424;
+  --cover-bg: #1c2023;
+  --cover-ink: #e8e9e8;
+  --cover-mark: #87b7c4;
+  --cover-line: #dfe8e929;
+}
+
+:root[data-theme="light"] {
   color-scheme: light;
-  --bone: #f7f5f0;
-  --bone-deep: #e9e4da;
-  --ink: #232320;
-  --ink-soft: #45443f;
-  --muted: #65625a;
-  --mist: #625f57;
-  --oxide: #805b40;
+  --bone: #f2f0ea;
+  --bone-deep: #e4e0d8;
+  --ink: #222421;
+  --ink-soft: #51544f;
+  --muted: #74766f;
+  --mist: #646860;
+  --oxide: #597988;
   --oxide-soft: #805b40;
-  --paper: #fbf9f5;
-  --ambient-surface: linear-gradient(155deg, #fbf9f5, #f3f0e9 72%, #f7f5f0);
-  --hero-surface: radial-gradient(ellipse at 48% 38%, #f5f1e9 0%, transparent 62%), radial-gradient(ellipse at 100% 90%, #e9e2d6 0%, transparent 45%), linear-gradient(145deg, #f4f0e7, #eee8dc 72%, #f3eee5);
+  --paper: #f8f7f3;
+  --portfolio-surface: radial-gradient(ellipse at 78% 6%, rgb(214 222 220 / 40%) 0%, transparent 43%), linear-gradient(180deg, #f2f0ea 0%, #eae8e1 53%, #f1efe9 100%);
+  --ambient-surface: var(--portfolio-surface);
+  --hero-surface: var(--portfolio-surface);
+  --folder-bg: #cccac7;
+  --folder-tab: #aaa7a3;
+  --folder-trail-one: #a9a8a6;
+  --folder-trail-two: #c3c2c0;
+  --folder-trail-three: #d6d5d3;
   --editor-text: #655f55;
   --editor-line: #aaa194;
   --editor-code: #83776e;
@@ -22,41 +65,10 @@
   --nav-active: #f8f4ed;
   --nav-hover: #e9e2d7;
   --nav-icon: #748d98;
-  --splash-bg: #f4f3f0;
-  --splash-rise: linear-gradient(155deg, #e9deca, #d9cbb3);
-  --splash-ink: #242424;
   --cover-bg: #e9e4da;
   --cover-ink: #232320;
   --cover-mark: #805b40;
   --cover-line: #23232029;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bone: #1d1e1c;
-  --bone-deep: #292a27;
-  --ink: #f1eee6;
-  --ink-soft: #d2cec4;
-  --muted: #aaa69d;
-  --mist: #b7b1a5;
-  --oxide: #d4aa84;
-  --oxide-soft: #d4aa84;
-  --paper: #242521;
-  --ambient-surface: linear-gradient(155deg, #242521, #191a18 72%, #1d1e1c);
-  --hero-surface: radial-gradient(ellipse at 48% 38%, #30312c 0%, transparent 62%), radial-gradient(ellipse at 100% 90%, #292820 0%, transparent 45%), linear-gradient(145deg, #242520, #1b1c19 72%, #22231f);
-  --editor-text: #a49c8e;
-  --editor-line: #514d43;
-  --editor-code: #a59c8c;
-  --nav-bg: #252620;
-  --nav-text: #e5dfd3;
-  --nav-line: #414138;
-  --nav-active: #30312a;
-  --nav-hover: #38382e;
-  --nav-icon: #9db4bc;
-  --cover-bg: #30312a;
-  --cover-ink: #e7e1d5;
-  --cover-mark: #d4aa84;
-  --cover-line: #e7e1d529;
 }
 
 @theme inline {
@@ -82,8 +94,14 @@ body {
   position: relative;
   isolation: isolate;
   background-color: var(--bone);
-  background-image: var(--ambient-surface);
+  background-image: var(--portfolio-surface);
   background-attachment: fixed;
+}
+
+.site-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
 }
 
 .splash {
@@ -460,7 +478,7 @@ section,
 }
 
 .chapter-surface {
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
   border-block: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
 }

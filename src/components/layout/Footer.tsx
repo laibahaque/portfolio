@@ -6,7 +6,7 @@ export function Footer() {
   const year = 2026;
 
   return (
-    <footer className="site-footer border-t border-ink/10 bg-bone">
+    <footer className="site-footer border-t border-ink/10">
       <div className="mx-auto grid max-w-[1180px] gap-10 px-5 py-12 sm:px-8 md:grid-cols-12 md:py-14">
         <div className="md:col-span-5">
           <p className="font-display text-4xl italic leading-none">
@@ -61,6 +61,11 @@ export function Footer() {
                 </a>
               </li>
             ) : null}
+            {site.x ? (
+              <li>
+                <a className="link-underline" href={site.x} target="_blank" rel="me noreferrer noopener">X</a>
+              </li>
+            ) : null}
             <li>
               <a className="link-underline" href={site.resumePath} target="_blank" rel="noopener">
                 Resume
@@ -74,7 +79,7 @@ export function Footer() {
           <p>
             © {year} {site.name}. All rights reserved.
           </p>
-          <p>{site.location}</p>
+          <p>{site.location} <span aria-hidden="true">·</span> {site.timezone}</p>
         </div>
       </div>
     </footer>

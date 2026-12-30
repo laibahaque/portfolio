@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 /** Compact contact prompt on inner pages — opens the global modal. */
 export function ContactCTA() {
   return (
-    <section className="border-t border-ink/10 bg-paper py-16 md:py-20">
+    <section className="border-t border-ink/10 py-16 md:py-20">
       <Container className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-[0.72rem] font-medium uppercase tracking-[0.22em] text-oxide">Contact</p>

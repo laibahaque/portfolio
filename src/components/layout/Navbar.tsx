@@ -19,8 +19,18 @@ export function Navbar() {
   const pathname = usePathname();
   const { open: openContact } = useContactModal();
   const [openPath, setOpenPath] = useState<string | null>(null);
+  const [activeFile, setActiveFile] = useState("home");
   const open = openPath === pathname;
   const panelId = useId();
+  const primaryTabs = [["/", "home.tsx", "home"], ["/about", "about.tsx", "about"], ["/projects", "projects.tsx", "projects"]] as const;
+
+  useEffect(() => {
+    function syncSection(event: Event) {
+      if (event instanceof CustomEvent && typeof event.detail === "string") setActiveFile(event.detail);
+    }
+    window.addEventListener("portfolio:section-active", syncSection);
+    return () => window.removeEventListener("portfolio:section-active", syncSection);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -41,15 +51,17 @@ export function Navbar() {
       <Link href="/" aria-label={`${site.name}, home`} className={styles.logo}>
         Lh<span>.</span>
       </Link>
-      <div className={styles.explorerTitle}>Explorer</div>
+      {pathname === "/" ? (
+        <button type="button" className={styles.explorerTitle} onClick={() => window.dispatchEvent(new Event("portfolio:explorer-open"))}>Explorer</button>
+      ) : <div className={styles.explorerTitle}>EXPLORER <span>LAIBA-PORTFOLIO</span></div>}
       <nav aria-label="Primary" className={styles.tabs}>
-        {[["/", "Home"], ["/about", "About"], ["/projects", "Projects"]].map(([href, label]) => (
-          <Link key={href} href={href} aria-current={isCurrent(pathname, href) ? "page" : undefined} className={styles.tab}>
-            <FileCode2 size={16} aria-hidden="true" /> {label}
+        {primaryTabs.map(([href, label, file]) => (
+          <Link key={href} href={href} aria-current={isCurrent(pathname, href) ? "page" : undefined} data-section-active={pathname === "/" && activeFile === file} className={styles.tab}>
+            <FileCode2 size={15} aria-hidden="true" /> <span>{label}</span>
           </Link>
         ))}
-        <button type="button" className={styles.tab} onClick={openContact}>
-          <FileCode2 size={16} aria-hidden="true" /> Contact
+        <button type="button" className={styles.tab} data-section-active={pathname === "/" && activeFile === "contact"} onClick={openContact}>
+          <FileCode2 size={15} aria-hidden="true" /> <span>contact.tsx</span>
         </button>
         <details className={styles.more}>
           <summary>More <ChevronDown size={14} aria-hidden="true" /></summary>

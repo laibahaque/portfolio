@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { stepLetters, type Body } from "@/components/home/letterPhysics";
+import { HeroWorkspace } from "@/components/home/HeroWorkspace";
 import styles from "./HeroLetters.module.css";
 
 const characters = Array.from("LAIBAHAQUE");
 
-function createBodies(width: number, height: number, size: number): Body[] {
+function createBodies(width: number, height: number, size: number, fontFamily: string): Body[] {
   const context = document.createElement("canvas").getContext("2d");
-  if (context) context.font = `700 ${size}px Arial, Helvetica, sans-serif`;
+  if (context) context.font = `700 ${size}px ${fontFamily}`;
   return characters.map((character, index) => {
     const glyphWidth = context?.measureText(character).width ?? size * 0.65;
     const halfWidth = glyphWidth * 0.45;
@@ -125,7 +126,7 @@ export function HeroLetters({ children }: { children: ReactNode }) {
       height = rect.height;
       if (!width || !height) return;
       size = Math.min(104, Math.max(42, width / 12));
-      bodies = createBodies(width, height, size);
+      bodies = createBodies(width, height, size, window.getComputedStyle(node).fontFamily);
       glyphs.forEach((glyph) => { glyph.style.fontSize = `${size}px`; });
       bodies.forEach((body, index) => render(index, body.x, body.y, body.angle));
       node.dataset.phase = "fall";
@@ -163,17 +164,21 @@ export function HeroLetters({ children }: { children: ReactNode }) {
   return (
     <div ref={stage} className={`${styles.stage} hero-in`}>
       <div className={styles.identity}>
-        <h1 className={styles.heading} aria-label="Laiba Haque">
-          {["LAIBA", "HAQUE"].map((word) => (
-            <span key={word} className={styles.word} aria-hidden="true">
-              {Array.from(word).map((character, index) => (
-                <span key={index} data-target={character}>{character}</span>
-              ))}
-            </span>
-          ))}
-        </h1>
-        <p className={styles.role}>Full Stack Developer</p>
-        {children}
+        <div className={styles.copy}>
+          <p className={styles.eyebrow}><span /> Available for opportunities <i>01 / 09</i></p>
+          <h1 className={styles.heading} aria-label="Laiba Haque">
+            {["LAIBA", "HAQUE"].map((word) => (
+              <span key={word} className={styles.word} aria-hidden="true">
+                {Array.from(word).map((character, index) => (
+                  <span key={index} data-target={character}>{character}</span>
+                ))}
+              </span>
+            ))}
+          </h1>
+          <p className={styles.role}>Full Stack Developer <span>·</span> Game Developer</p>
+          <div className={styles.intro}>{children}</div>
+        </div>
+        <HeroWorkspace />
       </div>
       <div className={styles.bodies} aria-hidden="true">
         {characters.map((character, index) => <span key={index} data-body={index}>{character}</span>)}

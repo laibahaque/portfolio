@@ -6,11 +6,11 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 
 export function ContactBand() {
   return (
-    <section id="contact" className="scroll-target border-t border-ink/10 bg-paper py-20 md:py-28">
+    <section id="contact" className="scroll-target border-t border-ink/10 py-20 md:py-28">
       <Container>
         <div data-reveal className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <p className="text-[0.72rem] font-medium uppercase tracking-[0.22em] text-oxide">Contact</p>
+            <p className="text-[0.72rem] font-medium uppercase tracking-[0.22em] text-oxide">09 / Contact</p>
             <h2 className="mt-4 text-[clamp(2.6rem,5vw,4.6rem)] leading-[0.95] tracking-[-0.03em]">
               Tell me what you are making.
             </h2>
@@ -26,7 +26,7 @@ export function ContactBand() {
               <CopyEmail />
               <SocialLinks />
             </div>
-            <p className="mt-6 text-sm text-muted">{site.location}</p>
+            <p className="mt-6 text-sm text-muted">{site.location} <span aria-hidden="true">·</span> {site.timezone}</p>
           </div>
           <div className="lg:col-span-7">
             <ContactForm />

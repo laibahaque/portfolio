@@ -9,7 +9,7 @@ export function ExperiencePreview() {
       <Container>
         <div data-reveal className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-4">
-            <SectionHeading index="06" eyebrow="Experience" title="Where I have worked." />
+          <SectionHeading index="06" eyebrow="Experience & credibility" title="A concise record of roles and progression." />
             <Link href="/experience" className="link-underline mt-6 inline-block text-sm">
               Full timeline
             </Link>

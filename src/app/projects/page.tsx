@@ -29,7 +29,7 @@ export default function ProjectsPage() {
           </p>
         </Container>
       </section>
-      <section className="bg-bone py-16 md:py-24">
+      <section className="py-16 md:py-24">
         <Container>
           <ProjectGrid projects={projects} />
         </Container>

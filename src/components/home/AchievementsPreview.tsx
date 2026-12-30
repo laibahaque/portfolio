@@ -7,10 +7,10 @@ export function AchievementsPreview() {
   const preview = achievements.slice(0, 3);
 
   return (
-    <section className="pb-20 md:pb-28" aria-labelledby="achievements-preview-heading">
+    <section id="achievements" className="scroll-target pb-20 md:pb-28" aria-labelledby="achievements-preview-heading">
       <Container>
         <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading eyebrow="Achievements" title="Steps that are already true." />
+          <SectionHeading index="08" eyebrow="Achievements" title="Steps that are already true." />
           <Link href="/achievements" className="link-underline text-sm">
             All achievements
           </Link>

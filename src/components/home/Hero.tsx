@@ -3,22 +3,17 @@ import { HeroLetters } from "@/components/home/HeroLetters";
 import { HeroActions } from "@/components/home/HeroActions";
 import { Container } from "@/components/ui/Container";
 import styles from "./HeroLetters.module.css";
-import { HeroEditorBackdrop } from "@/components/home/HeroEditorBackdrop";
 
 export function Hero() {
   return (
-    <section id="hero" className={`${styles.surface} scroll-target flex min-h-svh flex-col pt-20 md:pt-24`}>
-      <HeroEditorBackdrop />
+    <section id="hero" className={`${styles.surface} scroll-target flex min-h-svh flex-col pt-[52px]`}>
       <HeroLetters>
-        <p className="mx-auto mt-5 max-w-2xl px-5 text-center text-base leading-relaxed text-ink-soft md:text-xl">
-          I build web applications from the interface to the database, with a focus on clear experiences and reliable
-          systems.
+        <p className="max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg">
+          I build thoughtful web applications and playful browser experiences, with a focus on clear interfaces and reliable systems.
         </p>
         <HeroActions />
       </HeroLetters>
-      <Container>
-        <p className="hero-in py-6 text-sm text-muted">{site.location}</p>
-      </Container>
+      <Container><p className="hero-in relative z-10 flex items-center justify-between border-t border-ink/10 py-4 text-xs text-muted"><span>{site.location} · {site.timezone}</span><span className="font-mono">scroll to inspect ↓</span></p></Container>
     </section>
   );
 }

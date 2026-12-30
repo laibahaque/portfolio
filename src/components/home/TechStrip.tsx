@@ -11,6 +11,7 @@ const highlights = skillGroups
 
 export function TechStrip() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const paused = useRef(false);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -21,8 +22,10 @@ export function TechStrip() {
     if (!node) return;
 
     const step = () => {
-      offset += 0.35;
-      node.style.transform = `translate3d(${-offset}px, 0, 0)`;
+      if (!paused.current) {
+        offset += 0.35;
+        node.style.transform = `translate3d(${-offset}px, 0, 0)`;
+      }
       if (offset >= node.scrollWidth / 2) offset = 0;
       frame = requestAnimationFrame(step);
     };
@@ -34,13 +37,21 @@ export function TechStrip() {
   const loop = [...highlights, ...highlights];
 
   return (
-    <section className="border-y border-ink/10 bg-paper py-5" aria-label="Technologies">
+    <section className="border-y border-ink/10 py-5" aria-label="Technologies">
       <Container>
         <div className="overflow-hidden">
-          <div ref={trackRef} className="flex w-max gap-3 will-change-transform">
+          <div
+            ref={trackRef}
+            className="flex w-max gap-3 will-change-transform"
+            onPointerEnter={() => { paused.current = true; }}
+            onPointerLeave={() => { paused.current = false; }}
+            onFocus={() => { paused.current = true; }}
+            onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) paused.current = false; }}
+          >
             {loop.map((item, index) => (
               <span
                 key={`${item}-${index}`}
+                aria-hidden={index >= highlights.length}
                 className="shrink-0 border border-ink/12 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ink-soft"
               >
                 {item}

@@ -9,25 +9,19 @@ export function AboutPreview() {
     <section id="about" className="scroll-target py-20 md:py-28" aria-labelledby="about-heading">
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5" data-reveal>
-            <SectionHeading index="02" eyebrow="About me" title="Who I am, and what I am building toward." titleClassName="" />
+          <div className="lg:col-span-4" data-reveal>
+            <SectionHeading index="03" eyebrow="About me" title="Who I am, and what I am building toward." titleClassName="" />
             <h2 id="about-heading" className="sr-only">
               About me
             </h2>
-            <figure className="mt-10 border border-ink/15 bg-bone p-3">
-              <div
-                className="flex aspect-[4/5] items-center justify-center border border-dashed border-ink/20 bg-paper text-center text-sm text-muted"
-                role="img"
-                aria-label="Profile photograph placeholder"
-              >
-                Profile image
-                <span className="sr-only">Add your photograph under public/images/profile when ready.</span>
-              </div>
-              <figcaption className="mt-3 text-sm text-muted">{site.fullName}</figcaption>
-            </figure>
+            <dl className="mt-10 grid gap-4 border-t border-ink/15 pt-5 text-sm">
+              <div className="flex items-baseline justify-between gap-4"><dt className="text-muted">Role</dt><dd className="text-right text-ink-soft">{site.role}</dd></div>
+              <div className="flex items-baseline justify-between gap-4"><dt className="text-muted">Based in</dt><dd className="text-right text-ink-soft">{site.location}</dd></div>
+              <div className="flex items-baseline justify-between gap-4"><dt className="text-muted">Current focus</dt><dd className="text-right text-ink-soft">Web games & full-stack systems</dd></div>
+            </dl>
           </div>
 
-          <div className="space-y-6 text-lg leading-relaxed text-ink-soft lg:col-span-7" data-reveal>
+          <div className="space-y-6 text-lg leading-relaxed text-ink-soft lg:col-span-8" data-reveal>
             <p className="text-ink">{aboutMe.who}</p>
             <p>{aboutMe.csBackground}</p>
             <p>{aboutMe.professionalExperience}</p>
